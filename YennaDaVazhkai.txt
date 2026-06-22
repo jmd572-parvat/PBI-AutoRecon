@@ -1,0 +1,452 @@
+DEFINE
+FUNCTION Last_Refreshed_Date = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Last_Refreshed_Date", IGNORE('_MEASURES'[Last Refreshed Date])
+	)
+FUNCTION Maxtop_customer_flag = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Maxtop_customer_flag", IGNORE(CALCULATE(MAX('Top Customers Table'[top_customer_flag])))
+	)
+FUNCTION Page_Time_Frame = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Page_Time_Frame", IGNORE('_MEASURES'[Page Time Frame])
+	)
+FUNCTION Avg_revenue_per_project_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Avg_revenue_per_project_Dynamic", IGNORE('_MEASURES'[Avg revenue per project Dynamic])
+	)
+FUNCTION Recurring_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Recurring_Dynamic", IGNORE('_MEASURES'[Recurring Dynamic])
+	)
+FUNCTION Reoccurring_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Reoccurring_Dynamic", IGNORE('_MEASURES'[Reoccurring Dynamic])
+	)
+FUNCTION Ad_Hoc_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Ad_Hoc_Dynamic", IGNORE('_MEASURES'[Ad Hoc Dynamic])
+	)
+FUNCTION Gross_Profit_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Gross_Profit_Dynamic", IGNORE('_MEASURES'[Gross Profit Dynamic])
+	)
+FUNCTION Revenue_display = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Revenue_display", IGNORE('_MEASURES'[Revenue display])
+	)
+FUNCTION Units_Per_Customer_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Units_Per_Customer_Dynamic", IGNORE('_MEASURES'[Units Per Customer Dynamic])
+	)
+FUNCTION Customer_Count_Card_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Customer_Count_Card_Dynamic", IGNORE('_MEASURES'[Customer Count Card Dynamic])
+	)
+FUNCTION Projects_Per_Customer_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"Projects_Per_Customer_Dynamic", IGNORE('_MEASURES'[Projects Per Customer Dynamic])
+	)
+FUNCTION ARPC_Card_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"ARPC_Card_Dynamic", IGNORE('_MEASURES'[ARPC Card Dynamic])
+	)
+FUNCTION New_Customer_card_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"New_Customer_card_Dynamic", IGNORE('_MEASURES'[New Customer card Dynamic])
+	)
+FUNCTION TTCR_Card_Dynamic = (Period: STRING, MonthYear: STRING) => 
+	VAR __DS0FilterTable = 
+		TREATAS({Period}, 'Period Selector'[Period])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({MonthYear}, 'dim_calendar'[Month Year])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({0,
+			BLANK()}, 'Top Customers Table'[top_customer_flag])
+
+	VAR __DS0FilterTable4 = 
+		TREATAS(
+			{"Materials",
+				"Sub-Contractors",
+				"Travel & Motor Expenses",
+				"Wages & Salaries",
+				"Equipment Hire"},
+			'fact_cost'[cost_type]
+		)
+
+RETURN
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		__DS0FilterTable3,
+		__DS0FilterTable4,
+		"TTCR_Card_Dynamic", IGNORE('_MEASURES'[TTCR Card Dynamic])
+	)
+EVALUATE
+{Last_Refreshed_Date("Month", "Jan-25"),
+Maxtop_customer_flag("Month", "Jan-25"),
+Page_Time_Frame("Month", "Jan-25"),
+Avg_revenue_per_project_Dynamic("Month", "Jan-25"),
+Recurring_Dynamic("Month", "Jan-25"),
+Reoccurring_Dynamic("Month", "Jan-25"),
+Ad_Hoc_Dynamic("Month", "Jan-25"),
+Gross_Profit_Dynamic("Month", "Jan-25"),
+Revenue_display("Month", "Jan-25"),
+Units_Per_Customer_Dynamic("Month", "Jan-25"),
+Customer_Count_Card_Dynamic("Month", "Jan-25"),
+Projects_Per_Customer_Dynamic("Month", "Jan-25"),
+ARPC_Card_Dynamic("Month", "Jan-25"),
+New_Customer_card_Dynamic("Month", "Jan-25"),
+TTCR_Card_Dynamic("Month", "Jan-25")}

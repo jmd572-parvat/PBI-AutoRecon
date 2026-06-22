@@ -1,0 +1,4 @@
+psutil
+pandas
+pyadomd
+pywin32
